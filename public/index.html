@@ -1263,9 +1263,15 @@ button, input, select, textarea {
   .showcase-steps {
     grid-template-columns: 1fr;
   }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .toolbar > .btn-primary {
+    margin-left: auto;
+  }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .login-view {
     grid-template-columns: 1fr;
   }
@@ -1273,16 +1279,29 @@ button, input, select, textarea {
     display: none;
   }
   .login-left {
-    padding: 28px 24px;
-    justify-content: flex-start;
-    gap: 28px;
+    padding: 32px 24px;
+    min-height: 100dvh;
+    justify-content: center;
+    gap: 24px;
+  }
+  .login-brand-bar {
+    display: none;
+  }
+  .login-card-wrap {
+    padding: 8px 0;
+  }
+  .login-footer {
+    text-align: center;
   }
 
   .sidebar {
     position: fixed;
     left: 0;
+    top: 0;
+    height: 100dvh;
+    width: min(280px, 84vw);
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: var(--shadow-lg);
   }
   .sidebar.open {
@@ -1291,24 +1310,409 @@ button, input, select, textarea {
   .sidebar-backdrop.open {
     display: block;
   }
+  .sidebar-head {
+    height: 70px;
+  }
   .menu-toggle {
     display: grid;
+    flex-shrink: 0;
   }
   .topbar {
-    padding: 0 20px;
+    height: auto;
+    min-height: 70px;
+    padding: 12px 18px;
   }
   .content {
-    padding: 20px;
+    padding: 18px;
   }
 }
 
-@media (max-width: 600px) {
+/* Mobile Card View & Touch-Friendly Controls */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+  .topbar-left {
+    gap: 12px;
+  }
+  .page-title {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .page-subtitle {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .content {
+    padding: 14px 14px 28px;
+    gap: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 13px 14px;
+    gap: 8px;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-size: 22px;
+  }
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .stat-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .panel {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 12px;
+    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-filters {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .search-box input {
+    min-height: 42px;
+    font-size: 15px;
+  }
+
+  .cselect.cselect-filter {
+    width: 100%;
+    min-width: 0;
+    display: block;
+  }
+
+  .cselect-filter .cselect-trigger {
+    min-height: 42px;
+    font-size: 13px;
+    padding: 9px 10px 9px 11px;
+  }
+
+  .toolbar > .btn-primary {
+    width: 100%;
+    margin-left: 0;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Transform data tables into clean stacked mobile cards */
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .data-table,
+  .data-table.leads-table {
+    min-width: 0 !important;
+    width: 100%;
+    display: block;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .data-table tbody tr {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 14px;
+  }
+
+  .data-table tbody tr:hover {
+    background: var(--surface);
+  }
+
+  .data-table tbody td,
+  .data-table.leads-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0 !important;
+    border: none !important;
+    border-bottom: 1px dashed #ECEEF5 !important;
+    text-align: right;
+    white-space: normal !important;
+    background: transparent !important;
+    font-size: 13px;
+    min-height: 36px;
+  }
+
+  .data-table tbody td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Primary header row of each card */
+  .data-table tbody td.td-card-head {
+    display: block;
+    text-align: left;
+    padding: 2px 0 10px !important;
+    border-bottom: 1px solid var(--border) !important;
+    margin-bottom: 4px;
+  }
+
+  .data-table tbody td.td-card-head::before {
+    display: none;
+  }
+
+  .data-table tbody td.td-card-head .cell-main {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .data-table tbody td.td-card-head .cell-sub {
+    font-size: 12.5px;
+    word-break: break-word;
+  }
+
+  /* Stacked values stay right-aligned cleanly inside card rows */
+  .data-table tbody td:not(.td-card-head) .cell-main,
+  .data-table tbody td:not(.td-card-head) .cell-sub {
+    text-align: right;
+  }
+
+  .data-table tbody td.td-value-stack {
+    align-items: flex-start;
+  }
+
+  .data-table tbody td.td-value-stack > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+  }
+
+  .data-table tbody td .cell-note {
+    max-width: 65% !important;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  /* Synced read-only badge rows tint softly */
+  .data-table tbody td.td-synced {
+    background: #F8F9FD !important;
+    border-radius: 8px;
+    padding: 8px 10px !important;
+    margin-top: 6px;
+    border-bottom: none !important;
+  }
+
+  .data-table tbody td.td-synced .comm-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .data-table tbody td.td-synced .comm-pct,
+  .data-table tbody td.td-synced .comm-amt {
+    display: inline;
+    margin: 0;
+  }
+
+  /* Card footer actions row */
+  .data-table tbody td.td-actions {
+    border-bottom: none !important;
+    padding: 12px 0 2px !important;
+    margin-top: 4px;
+  }
+
+  .data-table tbody td.td-actions::before {
+    display: none;
+  }
+
+  .data-table tbody td.td-actions .actions-cell {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .data-table tbody td.td-actions .icon-btn {
+    flex: 1;
+    width: auto;
+    height: 40px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .data-table tbody td.td-actions .icon-btn::after {
+    content: attr(data-btn-label);
+  }
+
+  /* Empty state card */
+  .data-table tbody tr td[colspan] {
+    display: block;
+    border-bottom: none !important;
+    text-align: center;
+    padding: 0 !important;
+  }
+
+  .data-table tbody tr td[colspan]::before {
+    display: none;
+  }
+
+  .empty-state {
+    padding: 36px 16px;
+  }
+}
+
+/* Bottom-sheet modals & mobile form optimization */
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on inputs */
+  .field input,
+  .field select,
+  .field textarea,
+  .cselect-trigger {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .login-form .btn-lg {
+    min-height: 48px;
+    font-size: 15.5px;
+  }
+
+  .modal-overlay {
+    align-items: end;
+    padding: 0;
+  }
+
+  .modal,
+  .modal.modal-sm {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal-header {
+    padding: 16px 18px;
+  }
+
+  .modal-header h2 {
+    font-size: 17px;
+  }
+
+  .modal-body {
+    padding: 16px 18px;
+  }
+
+  .modal-footer {
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .toolbar-filters {
+    grid-template-columns: 1fr;
+  }
+  .login-left {
+    padding: 24px 18px;
+  }
+  .login-title {
+    font-size: 24px;
+  }
+  .login-logo {
+    height: 50px;
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 360px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+}
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================================
@@ -2069,7 +2473,7 @@ button, input, select, textarea {
     }
     const pct = lead.commissionPct ? `<span class="comm-pct">${escapeHtml(lead.commissionPct)}%</span>` : '';
     const amt = lead.commissionAmt ? `<span class="comm-amt">${formatINR(lead.commissionAmt)}</span>` : '';
-    return `${pct}${amt}`;
+    return `<div class="comm-inline">${pct}${amt}</div>`;
   }
 
   function formatDate(d) {
@@ -2384,26 +2788,30 @@ button, input, select, textarea {
     const rowsHtml = filtered.length
       ? filtered.map((l) => `
           <tr>
-            <td>
+            <td class="td-card-head">
               <span class="cell-main">${escapeHtml(l.name)}</span>
               <span class="cell-sub">${escapeHtml(l.email)}</span>
             </td>
-            <td class="nowrap">
-              <span class="cell-main">${escapeHtml(l.phone)}</span>
-              <span class="cell-sub">${l.parentPhone ? 'P: ' + escapeHtml(l.parentPhone) : '—'}</span>
+            <td class="nowrap td-value-stack" data-label="Contact">
+              <div>
+                <span class="cell-main">${escapeHtml(l.phone)}</span>
+                <span class="cell-sub">${l.parentPhone ? 'P: ' + escapeHtml(l.parentPhone) : '—'}</span>
+              </div>
             </td>
-            <td class="nowrap">
-              ${categoryTag(l.category)}
-              <span class="cell-sub">${escapeHtml(formatCompactCounselling(l.counsellingTime))}</span>
+            <td class="nowrap td-value-stack" data-label="Category">
+              <div>
+                ${categoryTag(l.category)}
+                <span class="cell-sub">${escapeHtml(formatCompactCounselling(l.counsellingTime))}</span>
+              </div>
             </td>
-            <td><span class="cell-note" style="max-width:96px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
-            <td class="td-synced nowrap">${badge(l.joined || 'Not Joined')}</td>
-            <td class="td-synced nowrap">${badge(l.feePaid || 'Not Paid')}</td>
-            <td class="td-synced td-synced-last nowrap">${renderCommissionCell(l)}</td>
-            <td class="nowrap">
+            <td data-label="Notes"><span class="cell-note" style="max-width:96px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
+            <td class="td-synced nowrap" data-label="Joined">${badge(l.joined || 'Not Joined')}</td>
+            <td class="td-synced nowrap" data-label="Fees">${badge(l.feePaid || 'Not Paid')}</td>
+            <td class="td-synced td-synced-last nowrap" data-label="Commission">${renderCommissionCell(l)}</td>
+            <td class="nowrap td-actions">
               <div class="actions-cell">
-                <button class="icon-btn" title="Edit lead" data-action="edit" data-entity="leads" data-id="${l.id}">${iconEdit()}</button>
-                <button class="icon-btn danger" title="Delete lead" data-action="delete" data-entity="leads" data-id="${l.id}">${iconTrash()}</button>
+                <button class="icon-btn" title="Edit lead" data-btn-label="Edit" data-action="edit" data-entity="leads" data-id="${l.id}">${iconEdit()}</button>
+                <button class="icon-btn danger" title="Delete lead" data-btn-label="Delete" data-action="delete" data-entity="leads" data-id="${l.id}">${iconTrash()}</button>
               </div>
             </td>
           </tr>`).join('')
@@ -2502,22 +2910,24 @@ button, input, select, textarea {
     const rowsHtml = filtered.length
       ? filtered.map((x) => `
           <tr>
-            <td>
+            <td class="td-card-head">
               <span class="cell-main">${escapeHtml(x.leadName)}</span>
               <span class="cell-sub">${escapeHtml(x.phone || 'No phone')}</span>
             </td>
-            <td>${escapeHtml(x.type)}</td>
-            <td class="nowrap">
-              <span class="cell-main">${formatDate(x.date)}</span>
-              <span class="cell-sub">${escapeHtml(x.time || 'Any time')}</span>
+            <td data-label="Channel">${escapeHtml(x.type)}</td>
+            <td class="nowrap td-value-stack" data-label="Scheduled">
+              <div>
+                <span class="cell-main">${formatDate(x.date)}</span>
+                <span class="cell-sub">${escapeHtml(x.time || 'Any time')}</span>
+              </div>
             </td>
-            <td>${badge(x.priority)}</td>
-            <td>${badge(x.status, true, `title="Click to cycle status" data-action="cycle-fu" data-id="${x.id}"`)}</td>
-            <td><span class="cell-note" title="${escapeHtml(x.notes)}">${escapeHtml(x.notes || '—')}</span></td>
-            <td class="nowrap">
+            <td data-label="Priority">${badge(x.priority)}</td>
+            <td data-label="Status">${badge(x.status, true, `title="Click to cycle status" data-action="cycle-fu" data-id="${x.id}"`)}</td>
+            <td data-label="Notes"><span class="cell-note" title="${escapeHtml(x.notes)}">${escapeHtml(x.notes || '—')}</span></td>
+            <td class="nowrap td-actions">
               <div class="actions-cell">
-                <button class="icon-btn" title="Edit follow-up" data-action="edit" data-entity="followups" data-id="${x.id}">${iconEdit()}</button>
-                <button class="icon-btn danger" title="Delete follow-up" data-action="delete" data-entity="followups" data-id="${x.id}">${iconTrash()}</button>
+                <button class="icon-btn" title="Edit follow-up" data-btn-label="Edit" data-action="edit" data-entity="followups" data-id="${x.id}">${iconEdit()}</button>
+                <button class="icon-btn danger" title="Delete follow-up" data-btn-label="Delete" data-action="delete" data-entity="followups" data-id="${x.id}">${iconTrash()}</button>
               </div>
             </td>
           </tr>`).join('')
@@ -2608,28 +3018,34 @@ button, input, select, textarea {
     const rowsHtml = filtered.length
       ? filtered.map((s) => `
           <tr>
-            <td>
+            <td class="td-card-head">
               <span class="cell-main">${escapeHtml(s.name)}</span>
               <span class="cell-sub">${escapeHtml(s.studentCode)} · ${escapeHtml(s.email)}</span>
             </td>
-            <td class="nowrap">${escapeHtml(s.phone)}</td>
-            <td>
-              ${categoryTag(s.category)}
-              <span class="cell-sub">${escapeHtml(s.course)}</span>
+            <td class="nowrap" data-label="Phone">${escapeHtml(s.phone)}</td>
+            <td class="td-value-stack" data-label="Course">
+              <div>
+                ${categoryTag(s.category)}
+                <span class="cell-sub">${escapeHtml(s.course)}</span>
+              </div>
             </td>
-            <td>
-              <span class="cell-main">${escapeHtml(s.batch)}</span>
-              <span class="cell-sub">${escapeHtml(s.duration)}</span>
+            <td class="td-value-stack" data-label="Batch">
+              <div>
+                <span class="cell-main">${escapeHtml(s.batch)}</span>
+                <span class="cell-sub">${escapeHtml(s.duration)}</span>
+              </div>
             </td>
-            <td>${badge(s.courseStatus)}</td>
-            <td class="nowrap">
-              ${badge(s.feeStatus)}
-              <span class="cell-sub">${formatINR(s.feeAmount)}</span>
+            <td data-label="Course Status">${badge(s.courseStatus)}</td>
+            <td class="nowrap td-value-stack" data-label="Fee Status">
+              <div>
+                ${badge(s.feeStatus)}
+                <span class="cell-sub">${formatINR(s.feeAmount)}</span>
+              </div>
             </td>
-            <td class="nowrap">
+            <td class="nowrap td-actions">
               <div class="actions-cell">
-                <button class="icon-btn" title="Edit student" data-action="edit" data-entity="students" data-id="${s.id}">${iconEdit()}</button>
-                <button class="icon-btn danger" title="Delete student" data-action="delete" data-entity="students" data-id="${s.id}">${iconTrash()}</button>
+                <button class="icon-btn" title="Edit student" data-btn-label="Edit" data-action="edit" data-entity="students" data-id="${s.id}">${iconEdit()}</button>
+                <button class="icon-btn danger" title="Delete student" data-btn-label="Delete" data-action="delete" data-entity="students" data-id="${s.id}">${iconTrash()}</button>
               </div>
             </td>
           </tr>`).join('')
