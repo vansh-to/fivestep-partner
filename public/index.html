@@ -941,27 +941,6 @@ button, input, select, textarea {
   margin-top: 2px;
 }
 
-.readonly-banner {
-  padding: 9px 20px;
-  background: #F4F5FB;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.readonly-banner svg {
-  color: var(--brand);
-  flex-shrink: 0;
-}
-
-.readonly-banner strong {
-  color: var(--text);
-  font-weight: 700;
-}
-
 .data-table.leads-table thead th,
 .data-table.leads-table tbody td {
   padding-left: 8px;
@@ -2470,11 +2449,6 @@ button, input, select, textarea {
             })}
           </div>
           <button class="btn btn-primary" data-action="add" data-entity="leads">${iconPlus()} Add New Lead</button>
-        </div>
-
-        <div class="readonly-banner">
-          ${iconLock(13)}
-          <span><strong>Joined</strong>, <strong>Fees</strong> &amp; <strong>Commission</strong> are synced from the institute portal (read-only — cannot be added, edited, or deleted here).</span>
         </div>
 
         <div class="table-scroll">
