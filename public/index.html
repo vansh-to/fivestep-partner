@@ -1913,6 +1913,13 @@ button, input, select, textarea {
     return `<span class="cat-tag"><span class="cat-dot ${dotCls}"></span>${escapeHtml(cat)}</span>`;
   }
 
+  function formatCounsellingTime(val) {
+    if (!val) return '—';
+    const m = String(val).match(/^([^(]+?)\s*\(([^)]+)\)$/);
+    if (!m) return `<span class="cell-main">${escapeHtml(val)}</span>`;
+    return `<span class="cell-main">${escapeHtml(m[1].trim())}</span><span class="cell-sub">${escapeHtml(m[2].trim())}</span>`;
+  }
+
   function formatDate(d) {
     if (!d) return '—';
     const dt = new Date(d + 'T00:00:00');
@@ -2014,15 +2021,19 @@ button, input, select, textarea {
     const rect = trigger.getBoundingClientRect();
     const vh = window.innerHeight;
     const vw = window.innerWidth;
+
+    menu.style.minWidth = `${Math.max(rect.width, 196)}px`;
+    menu.style.width = 'max-content';
+    menu.style.maxWidth = `${vw - 20}px`;
+
     const estHeight = Math.min(menu.scrollHeight || 220, 264);
+    const estWidth = menu.offsetWidth || Math.max(rect.width, 196);
     const spaceBelow = vh - rect.bottom - 10;
     const openUp = spaceBelow < estHeight && rect.top > estHeight;
 
-    const width = Math.max(rect.width, 196);
     let left = rect.left;
-    if (left + width > vw - 10) left = Math.max(10, vw - width - 10);
+    if (left + estWidth > vw - 10) left = Math.max(10, vw - estWidth - 10);
 
-    menu.style.width = `${width}px`;
     menu.style.left = `${left}px`;
     if (openUp) {
       menu.style.top = 'auto';
@@ -2228,8 +2239,8 @@ button, input, select, textarea {
             <td class="nowrap">${escapeHtml(l.phone)}</td>
             <td class="nowrap">${escapeHtml(l.parentPhone || '—')}</td>
             <td>${categoryTag(l.category)}</td>
-            <td class="nowrap">${escapeHtml(l.counsellingTime || '—')}</td>
-            <td><span class="cell-note" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
+            <td class="nowrap">${formatCounsellingTime(l.counsellingTime)}</td>
+            <td><span class="cell-note" style="max-width:140px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
             <td class="nowrap">
               <div class="actions-cell">
                 <button class="icon-btn" title="Edit lead" data-action="edit" data-entity="leads" data-id="${l.id}">${iconEdit()}</button>
