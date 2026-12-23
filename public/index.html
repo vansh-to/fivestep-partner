@@ -2649,10 +2649,6 @@ button, input, select, textarea {
             <input name="leadName" list="leadNamesList" required placeholder="Select or type lead name" value="${v('leadName')}">
           </div>
           <div class="field">
-            <label>Phone Number</label>
-            <input name="phone" placeholder="+91 98XXX XXXXX" value="${v('phone')}">
-          </div>
-          <div class="field">
             <label>Channel / Type<span class="req">*</span></label>
             ${renderCustomSelect({
               name: 'type',
@@ -2671,14 +2667,6 @@ button, input, select, textarea {
             })}
           </div>
           <div class="field">
-            <label>Date<span class="req">*</span></label>
-            <input name="date" type="date" required value="${v('date', '2026-12-22')}">
-          </div>
-          <div class="field">
-            <label>Time</label>
-            <input name="time" type="time" value="${v('time', '11:00')}">
-          </div>
-          <div class="field full">
             <label>Status</label>
             ${renderCustomSelect({
               name: 'status',
@@ -2686,6 +2674,14 @@ button, input, select, textarea {
               options: FOLLOWUP_STATUSES,
               ariaLabel: 'Status'
             })}
+          </div>
+          <div class="field">
+            <label>Date<span class="req">*</span></label>
+            <input name="date" type="date" required value="${v('date', '2026-12-22')}">
+          </div>
+          <div class="field">
+            <label>Time</label>
+            <input name="time" type="time" value="${v('time', '11:00')}">
           </div>
           <div class="field full">
             <label>Discussion / Next Step Notes</label>
