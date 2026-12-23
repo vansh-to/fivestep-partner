@@ -1893,6 +1893,232 @@ button, input, select, textarea {
 .cat-dot.computer { background: var(--brand); }
 .cat-dot.online { background: var(--ok); }
 
+/* =========================================================
+   COMMISSION DASHBOARD
+   ========================================================= */
+.comm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comm-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comm-card-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.comm-card-head span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.breakdown-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breakdown-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.breakdown-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.breakdown-amt {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.bar-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #ECEEF5;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-fill.english  { background: var(--accent); }
+.bar-fill.computer { background: var(--brand); }
+.bar-fill.online   { background: var(--ok); }
+.bar-fill.indigo   { background: var(--brand); }
+.bar-fill.blue     { background: var(--info); }
+.bar-fill.green    { background: var(--ok); }
+.bar-fill.amber    { background: #D98A00; }
+
+.funnel-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.funnel-pill {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.funnel-pill span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.funnel-pill strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.funnel-pill.ok strong {
+  color: var(--ok);
+}
+
+.ledger-head {
+  padding: 16px 20px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ledger-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.ledger-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.data-table tfoot td {
+  padding: 13px 16px;
+  background: #F4F6FC;
+  border-top: 1.5px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ledger-total-amt {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ok);
+}
+
+.comm-money {
+  font-weight: 800;
+  color: var(--ok);
+  font-size: 13.5px;
+}
+
+@media (max-width: 960px) {
+  .comm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .comm-card {
+    padding: 16px;
+  }
+  .ledger-head {
+    padding: 14px 14px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .comm-panel .toolbar {
+    border-radius: 0 0 var(--radius) var(--radius);
+    border-top: 1px solid var(--border);
+  }
+  .data-table tfoot,
+  .data-table tfoot tr {
+    display: block;
+    width: 100%;
+  }
+  .data-table tfoot tr {
+    background: var(--surface);
+    border: 1.5px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .data-table tfoot td {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .data-table tfoot td.tfoot-spacer {
+    display: none;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1956,7 +2182,7 @@ button, input, select, textarea {
 
       <div class="showcase-body">
         <h2>From first enquiry to confirmed admission.</h2>
-        <p>Manage incoming enquiries, stay on top of scheduled follow-ups, and track enrolled students across Spoken English, Computer Courses, and Online Programmes in one streamlined interface.</p>
+        <p>Manage incoming enquiries, stay on top of scheduled follow-ups, and track your commissions across Spoken English, Computer Courses, and Online Programmes in one streamlined interface.</p>
       </div>
 
       <div class="showcase-steps">
@@ -1972,8 +2198,8 @@ button, input, select, textarea {
         </div>
         <div class="step-card">
           <span class="step-num">03</span>
-          <strong>Students</strong>
-          <span>Manage batches, course progress, and fees.</span>
+          <strong>Commission</strong>
+          <span>Track earned payouts, rates, and fee status.</span>
         </div>
       </div>
     </aside>
@@ -2008,10 +2234,10 @@ button, input, select, textarea {
           <span id="badgeFollowups" class="nav-badge">0</span>
         </button>
 
-        <button type="button" class="nav-item" data-tab="students">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span>Students</span>
-          <span id="badgeStudents" class="nav-badge">0</span>
+        <button type="button" class="nav-item" data-tab="commission">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1"/><path d="M18 12h4v4h-4a2 2 0 1 1 0-4Z"/></svg>
+          <span>Commission</span>
+          <span id="badgeCommission" class="nav-badge">0</span>
         </button>
       </nav>
 
@@ -2295,69 +2521,6 @@ button, input, select, textarea {
     }
   ];
 
-  const INITIAL_STUDENTS = [
-    {
-      id: 301,
-      studentCode: 'FS-2026-01',
-      name: 'Siddharth Joshi',
-      email: 'siddharth.j@example.com',
-      phone: '+91 98240 66778',
-      category: 'Spoken English',
-      course: 'Public Speaking & Grammar',
-      batch: 'Evening (6–8 PM)',
-      duration: '3 Months',
-      courseStatus: 'In Progress',
-      feeStatus: 'Partial',
-      feeAmount: '8500',
-      notes: 'Attending evening group discussion and fluency sessions regularly.'
-    },
-    {
-      id: 302,
-      studentCode: 'FS-2026-02',
-      name: 'Ananya Verma',
-      email: 'ananya.verma@example.com',
-      phone: '+91 98795 22334',
-      category: 'Computer Courses',
-      course: 'Tally Prime & Advanced Excel',
-      batch: 'Late Morning (11 AM–1 PM)',
-      duration: '3 Months',
-      courseStatus: 'Enrolled',
-      feeStatus: 'Paid',
-      feeAmount: '12000',
-      notes: 'Lab seat assigned. Practical workbook handed over.'
-    },
-    {
-      id: 303,
-      studentCode: 'FS-2026-03',
-      name: 'Karan Malhotra',
-      email: 'karan.m@example.com',
-      phone: '+91 99251 88990',
-      category: 'Computer Courses',
-      course: 'Full Stack Web Development',
-      batch: 'Evening (5–7 PM)',
-      duration: '6 Months',
-      courseStatus: 'Completed',
-      feeStatus: 'Paid',
-      feeAmount: '24000',
-      notes: 'Capstone project evaluated and completion certificate issued.'
-    },
-    {
-      id: 304,
-      studentCode: 'FS-2026-04',
-      name: 'Meera Shah',
-      email: 'meera.shah@example.com',
-      phone: '+91 98980 55412',
-      category: 'Spoken English',
-      course: 'Interview Preparation English',
-      batch: 'Morning (9–11 AM)',
-      duration: '2 Months',
-      courseStatus: 'In Progress',
-      feeStatus: 'Pending',
-      feeAmount: '6500',
-      notes: 'Mock interview rounds scheduled for next week.'
-    }
-  ];
-
   // Application state
   const state = {
     user: null,
@@ -2365,11 +2528,10 @@ button, input, select, textarea {
     nextId: 400,
     leads: structuredClone(INITIAL_LEADS),
     followups: structuredClone(INITIAL_FOLLOWUPS),
-    students: structuredClone(INITIAL_STUDENTS),
     filters: {
       leads: { q: '', category: 'all', counsellingTime: 'all' },
       followups: { q: '', status: 'all', type: 'all' },
-      students: { q: '', category: 'all', fee: 'all' }
+      commission: { q: '', category: 'all', payoutState: 'all' }
     },
     editing: { entity: null, id: null },
     deleting: { entity: null, id: null }
@@ -2385,9 +2547,9 @@ button, input, select, textarea {
       title: 'Follow-ups',
       subtitle: 'Track scheduled calls, WhatsApp chats, and centre visits.'
     },
-    students: {
-      title: 'Students',
-      subtitle: 'Track enrolled students, batch progress, and fee status.'
+    commission: {
+      title: 'Commission Dashboard',
+      subtitle: 'Track earned payouts, fee status, and category-wise earnings.'
     }
   };
 
@@ -2414,9 +2576,12 @@ button, input, select, textarea {
     'Paid': 'b-green',
     'Partial': 'b-amber',
     'Not Paid': 'b-red',
-    // Portal-synced joining status
+    // Portal-synced joining & commission payout states
     'Joined': 'b-green',
-    'Not Joined': 'b-gray'
+    'Not Joined': 'b-gray',
+    'Earned': 'b-green',
+    'Awaiting Fee': 'b-amber',
+    'Pending Join': 'b-gray'
   };
 
   // ---------------- Helpers ----------------
@@ -2743,7 +2908,8 @@ button, input, select, textarea {
   function updateBadges() {
     $('badgeLeads').textContent = state.leads.length;
     $('badgeFollowups').textContent = state.followups.length;
-    $('badgeStudents').textContent = state.students.length;
+    const earnedCount = state.leads.filter((l) => l.feePaid === 'Paid' && Number(l.commissionAmt) > 0).length;
+    $('badgeCommission').textContent = earnedCount;
   }
 
   function switchTab(tab) {
@@ -2763,7 +2929,7 @@ button, input, select, textarea {
     updateBadges();
     if (state.activeTab === 'leads') renderLeads();
     else if (state.activeTab === 'followups') renderFollowups();
-    else renderStudents();
+    else renderCommission();
   }
 
   // ---------------- Tab 1: Leads ----------------
@@ -2996,82 +3162,163 @@ button, input, select, textarea {
     bindToolbar('followups', 'status', 'type');
   }
 
-  // ---------------- Tab 3: Students ----------------
-  function renderStudents() {
-    const f = state.filters.students;
-    const total = state.students.length;
-    const engCount = state.students.filter((s) => s.category === 'Spoken English').length;
-    const compCount = state.students.filter((s) => s.category === 'Computer Courses').length;
-    const feePending = state.students.filter((s) => s.feeStatus !== 'Paid').length;
+  // ---------------- Tab 3: Commission Dashboard ----------------
+  function getLeadPayoutState(l) {
+    if (l.feePaid === 'Paid') return 'Earned';
+    if (l.joined === 'Joined') return 'Awaiting Fee';
+    return 'Pending Join';
+  }
 
+  function renderCommission() {
+    const f = state.filters.commission;
+    const allLeads = state.leads;
+    const paidLeads = allLeads.filter((l) => l.feePaid === 'Paid');
+    const joinedLeads = allLeads.filter((l) => l.joined === 'Joined');
+    const awaitingFeeLeads = allLeads.filter((l) => l.joined === 'Joined' && l.feePaid !== 'Paid');
+    const notJoinedLeads = allLeads.filter((l) => l.joined !== 'Joined');
+
+    const totalEarned = paidLeads.reduce((sum, l) => sum + (Number(l.commissionAmt) || 0), 0);
+    const ratesWithValue = paidLeads.map((l) => Number(l.commissionPct) || 0).filter((r) => r > 0);
+    const avgRate = ratesWithValue.length
+      ? (ratesWithValue.reduce((a, b) => a + b, 0) / ratesWithValue.length).toFixed(1).replace(/\.0$/, '')
+      : '0';
+    const conversionPct = allLeads.length
+      ? Math.round((joinedLeads.length / allLeads.length) * 100)
+      : 0;
+
+    // Category earnings breakdown
+    const catKey = (c) =>
+      c === 'Spoken English' ? 'english' :
+      c === 'Online Programmes' ? 'online' : 'computer';
+
+    const catBreakdownHtml = CATEGORIES.map((cat) => {
+      const catLeads = allLeads.filter((l) => l.category === cat);
+      const catPaid = catLeads.filter((l) => l.feePaid === 'Paid');
+      const catEarned = catPaid.reduce((sum, l) => sum + (Number(l.commissionAmt) || 0), 0);
+      const sharePct = totalEarned > 0 ? Math.round((catEarned / totalEarned) * 100) : 0;
+      return `
+        <div class="breakdown-row">
+          <div class="breakdown-top">
+            <div>
+              ${categoryTag(cat)}
+              <div class="breakdown-meta">${catLeads.length} lead${catLeads.length === 1 ? '' : 's'} · ${catPaid.length} paid · ${sharePct}% share</div>
+            </div>
+            <span class="breakdown-amt">${catEarned ? formatINR(catEarned) : '₹0'}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${catKey(cat)}" style="width: ${sharePct}%"></div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // Lead-to-commission funnel
+    const totalCountSafe = Math.max(allLeads.length, 1);
+    const funnelRows = [
+      { label: 'Total Leads', count: allLeads.length, cls: 'indigo', pct: allLeads.length ? 100 : 0 },
+      { label: 'Students Joined', count: joinedLeads.length, cls: 'blue', pct: Math.round((joinedLeads.length / totalCountSafe) * 100) },
+      { label: 'Fees Paid (Earned)', count: paidLeads.length, cls: 'green', pct: Math.round((paidLeads.length / totalCountSafe) * 100) },
+      { label: 'Joined · Fee Due', count: awaitingFeeLeads.length, cls: 'amber', pct: Math.round((awaitingFeeLeads.length / totalCountSafe) * 100) }
+    ].map((r) => `
+      <div class="breakdown-row">
+        <div class="breakdown-top">
+          <span style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(r.label)}</span>
+          <span style="font-size:13px;font-weight:700;color:var(--text-secondary)">${r.count} <span style="color:var(--text-muted);font-weight:500">(${r.pct}%)</span></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${r.cls}" style="width: ${r.pct}%"></div>
+        </div>
+      </div>`).join('');
+
+    // Filterable ledger table
     const q = f.q.toLowerCase();
-    const filtered = state.students.filter((s) => {
-      if (f.category !== 'all' && s.category !== f.category) return false;
-      if (f.fee !== 'all' && s.feeStatus !== f.fee) return false;
+    const filtered = allLeads.filter((l) => {
+      if (f.category !== 'all' && l.category !== f.category) return false;
+      const pState = getLeadPayoutState(l);
+      if (f.payoutState !== 'all' && pState !== f.payoutState) return false;
       if (q) {
-        const hay = `${s.studentCode} ${s.name} ${s.email} ${s.phone} ${s.category} ${s.course} ${s.batch}`.toLowerCase();
+        const hay = `${l.name} ${l.email} ${l.phone} ${l.category} ${pState}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
+    const filteredPaidCount = filtered.filter((l) => l.feePaid === 'Paid' && Number(l.commissionAmt) > 0).length;
+    const filteredTotalEarned = filtered.reduce((sum, l) =>
+      sum + (l.feePaid === 'Paid' ? (Number(l.commissionAmt) || 0) : 0), 0
+    );
+
     const rowsHtml = filtered.length
-      ? filtered.map((s) => `
-          <tr>
-            <td class="td-card-head">
-              <span class="cell-main">${escapeHtml(s.name)}</span>
-              <span class="cell-sub">${escapeHtml(s.studentCode)} · ${escapeHtml(s.email)}</span>
-            </td>
-            <td class="nowrap" data-label="Phone">${escapeHtml(s.phone)}</td>
-            <td class="td-value-stack" data-label="Course">
-              <div>
-                ${categoryTag(s.category)}
-                <span class="cell-sub">${escapeHtml(s.course)}</span>
-              </div>
-            </td>
-            <td class="td-value-stack" data-label="Batch">
-              <div>
-                <span class="cell-main">${escapeHtml(s.batch)}</span>
-                <span class="cell-sub">${escapeHtml(s.duration)}</span>
-              </div>
-            </td>
-            <td data-label="Course Status">${badge(s.courseStatus)}</td>
-            <td class="nowrap td-value-stack" data-label="Fee Status">
-              <div>
-                ${badge(s.feeStatus)}
-                <span class="cell-sub">${formatINR(s.feeAmount)}</span>
-              </div>
-            </td>
-            <td class="nowrap td-actions">
-              <div class="actions-cell">
-                <button class="icon-btn" title="Edit student" data-btn-label="Edit" data-action="edit" data-entity="students" data-id="${s.id}">${iconEdit()}</button>
-                <button class="icon-btn danger" title="Delete student" data-btn-label="Delete" data-action="delete" data-entity="students" data-id="${s.id}">${iconTrash()}</button>
-              </div>
-            </td>
-          </tr>`).join('')
+      ? filtered.map((l) => {
+          const pState = getLeadPayoutState(l);
+          const hasComm = l.feePaid === 'Paid' && (l.commissionPct || l.commissionAmt);
+          return `
+            <tr>
+              <td class="td-card-head">
+                <span class="cell-main">${escapeHtml(l.name)}</span>
+                <span class="cell-sub">${escapeHtml(l.email)}</span>
+              </td>
+              <td class="nowrap" data-label="Category">${categoryTag(l.category)}</td>
+              <td class="nowrap" data-label="Joined">${badge(l.joined || 'Not Joined')}</td>
+              <td class="nowrap" data-label="Fee Status">${badge(l.feePaid || 'Not Paid')}</td>
+              <td class="nowrap" data-label="Rate">${hasComm && l.commissionPct ? `<strong>${escapeHtml(l.commissionPct)}%</strong>` : '<span class="cell-sub" style="margin:0">—</span>'}</td>
+              <td class="nowrap" data-label="Commission">${hasComm && l.commissionAmt ? `<span class="comm-money">${formatINR(l.commissionAmt)}</span>` : '<span class="cell-sub" style="margin:0">—</span>'}</td>
+              <td class="nowrap" data-label="Payout">${badge(pState)}</td>
+            </tr>`;
+        }).join('')
       : `<tr><td colspan="7">
           <div class="empty-state">
             <div class="empty-icon">${iconEmpty()}</div>
-            <h3>No students found</h3>
-            <p>${state.students.length ? 'Try adjusting your search or filter selections.' : 'Add an enrolled student record to get started.'}</p>
-            <button class="btn btn-primary" data-action="add" data-entity="students">${iconPlus()} Add Student</button>
+            <h3>No commission records found</h3>
+            <p>Try adjusting your search or filter selections.</p>
           </div>
         </td></tr>`;
 
     $('contentArea').innerHTML = `
       <div class="stats-grid">
-        ${statCard('Total Students', total, 'indigo', '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>')}
-        ${statCard('Spoken English', engCount, 'blue', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}
-        ${statCard('Computer Courses', compCount, 'green', '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>')}
-        ${statCard('Fee Due / Partial', feePending, 'red', '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>')}
+        ${statCard('Total Earned', totalEarned ? formatINR(totalEarned) : '₹0', 'green', '<path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1"/><path d="M18 12h4v4h-4a2 2 0 1 1 0-4Z"/>')}
+        ${statCard('Paid Students', paidLeads.length, 'indigo', '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>')}
+        ${statCard('Joined · Fee Due', awaitingFeeLeads.length, 'amber', '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>')}
+        ${statCard('Avg. Rate', `${avgRate}%`, 'blue', '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>')}
       </div>
 
-      <section class="panel">
+      <div class="comm-grid">
+        <section class="comm-card">
+          <div class="comm-card-head">
+            <h2>Earnings by Category</h2>
+            <span>${paidLeads.length} paid enrollment${paidLeads.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="breakdown-list">${catBreakdownHtml}</div>
+        </section>
+
+        <section class="comm-card">
+          <div class="comm-card-head">
+            <h2>Lead Conversion Summary</h2>
+            <span>${allLeads.length} total leads</span>
+          </div>
+          <div class="breakdown-list">${funnelRows}</div>
+          <div class="funnel-summary">
+            <div class="funnel-pill ok">
+              <span>Earned Payout</span>
+              <strong>${totalEarned ? formatINR(totalEarned) : '₹0'}</strong>
+            </div>
+            <div class="funnel-pill">
+              <span>Join Conversion</span>
+              <strong>${conversionPct}%</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel comm-panel">
+        <div class="ledger-head">
+          <h2>Commission Ledger</h2>
+          <span>${notJoinedLeads.length} not joined · ${awaitingFeeLeads.length} awaiting fee · ${paidLeads.length} paid</span>
+        </div>
         <div class="toolbar">
           <div class="toolbar-filters">
             <div class="search-box">
               ${iconSearch()}
-              <input id="searchInput" type="search" placeholder="Search students, ID, course..." value="${escapeHtml(f.q)}">
+              <input id="searchInput" type="search" placeholder="Search by name, email, phone..." value="${escapeHtml(f.q)}">
             </div>
             ${renderCustomSelect({
               id: 'filterStatus',
@@ -3083,35 +3330,47 @@ button, input, select, textarea {
             })}
             ${renderCustomSelect({
               id: 'filterExtra',
-              name: 'fee',
-              value: f.fee,
+              name: 'payoutState',
+              value: f.payoutState,
               variant: 'filter',
-              ariaLabel: 'Filter by fee status',
-              options: [{ value: 'all', label: 'All Fee Statuses' }, ...FEE_STATUSES]
+              ariaLabel: 'Filter by payout status',
+              options: [
+                { value: 'all', label: 'All Statuses' },
+                { value: 'Earned', label: 'Earned (Paid)' },
+                { value: 'Awaiting Fee', label: 'Awaiting Fee' },
+                { value: 'Pending Join', label: 'Pending Join' }
+              ]
             })}
           </div>
-          <button class="btn btn-primary" data-action="add" data-entity="students">${iconPlus()} Add Student</button>
         </div>
 
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Student</th>
-                <th>Phone</th>
-                <th>Category / Course</th>
-                <th>Batch / Duration</th>
-                <th>Course Status</th>
+                <th>Lead</th>
+                <th>Category</th>
+                <th>Joined</th>
                 <th>Fee Status</th>
-                <th>Actions</th>
+                <th>Rate</th>
+                <th>Commission</th>
+                <th>Payout</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
+            ${filtered.length ? `
+            <tfoot>
+              <tr>
+                <td colspan="5">Total Commission (${filteredPaidCount} paid)</td>
+                <td class="ledger-total-amt">${filteredTotalEarned ? formatINR(filteredTotalEarned) : '₹0'}</td>
+                <td class="tfoot-spacer"></td>
+              </tr>
+            </tfoot>` : ''}
           </table>
         </div>
       </section>`;
 
-    bindToolbar('students', 'category', 'fee');
+    bindToolbar('commission', 'category', 'payoutState');
   }
 
   function bindToolbar(entity, firstKey, secondKey) {
@@ -3264,81 +3523,7 @@ button, input, select, textarea {
         </div>`;
     }
 
-    // students
-    return `
-      ${leadDatalist()}
-      ${courseDatalist(activeCat)}
-      <div class="form-grid">
-        <div class="field">
-          <label>Full Name<span class="req">*</span></label>
-          <input name="name" list="leadNamesList" required placeholder="Student full name" value="${v('name')}">
-        </div>
-        <div class="field">
-          <label>Email Address<span class="req">*</span></label>
-          <input name="email" type="email" required placeholder="name@example.com" value="${v('email')}">
-        </div>
-        <div class="field">
-          <label>Phone Number<span class="req">*</span></label>
-          <input name="phone" required placeholder="+91 98XXX XXXXX" value="${v('phone')}">
-        </div>
-        <div class="field">
-          <label>Course Category<span class="req">*</span></label>
-          ${renderCustomSelect({
-            name: 'category',
-            value: activeCat,
-            options: CATEGORIES,
-            ariaLabel: 'Course Category'
-          })}
-        </div>
-        <div class="field">
-          <label>Course Name<span class="req">*</span></label>
-          <input name="course" list="courseSuggestionsList" required placeholder="Select or type course" value="${v('course')}">
-        </div>
-        <div class="field">
-          <label>Batch Timing<span class="req">*</span></label>
-          ${renderCustomSelect({
-            name: 'batch',
-            value: item?.batch || BATCHES[0],
-            options: BATCHES,
-            ariaLabel: 'Batch Timing'
-          })}
-        </div>
-        <div class="field">
-          <label>Duration<span class="req">*</span></label>
-          ${renderCustomSelect({
-            name: 'duration',
-            value: item?.duration || '3 Months',
-            options: DURATIONS,
-            ariaLabel: 'Duration'
-          })}
-        </div>
-        <div class="field">
-          <label>Course Status</label>
-          ${renderCustomSelect({
-            name: 'courseStatus',
-            value: item?.courseStatus || 'Enrolled',
-            options: COURSE_STATUSES,
-            ariaLabel: 'Course Status'
-          })}
-        </div>
-        <div class="field">
-          <label>Fee Status</label>
-          ${renderCustomSelect({
-            name: 'feeStatus',
-            value: item?.feeStatus || 'Pending',
-            options: FEE_STATUSES,
-            ariaLabel: 'Fee Status'
-          })}
-        </div>
-        <div class="field">
-          <label>Course Fee (₹)</label>
-          <input name="feeAmount" type="number" min="0" placeholder="8500" value="${v('feeAmount')}">
-        </div>
-        <div class="field full">
-          <label>Notes</label>
-          <textarea name="notes" placeholder="Batch attendance, lab seat, study material, certificate info...">${v('notes')}</textarea>
-        </div>
-      </div>`;
+    return '';
   }
 
   function openFormModal(entity, id = null) {
@@ -3347,23 +3532,19 @@ button, input, select, textarea {
     const item = id !== null ? list.find((x) => x.id === id) : null;
     state.editing = { entity, id };
 
-    const labelMap = { leads: 'Lead', followups: 'Follow-up', students: 'Student' };
+    const labelMap = { leads: 'Lead', followups: 'Follow-up' };
     $('formModalTitle').textContent = item ? `Update ${labelMap[entity]}` : `Add New ${labelMap[entity]}`;
     $('formSaveBtn').textContent = item ? 'Save Changes' : `Create ${labelMap[entity]}`;
     $('formModalBody').innerHTML = buildFormFields(entity, item);
 
-    // Auto-fill phone/email/course when choosing an existing lead in follow-ups or students
-    const nameField = $('formModalBody').querySelector('input[name="leadName"], input[name="name"]');
-    if (nameField && entity !== 'leads') {
+    // Auto-fill phone when choosing an existing lead in follow-ups
+    const nameField = $('formModalBody').querySelector('input[name="leadName"]');
+    if (nameField && entity === 'followups') {
       nameField.addEventListener('change', () => {
         const match = state.leads.find((l) => l.name.toLowerCase() === nameField.value.trim().toLowerCase());
         if (!match) return;
         const phoneEl = $('formModalBody').querySelector('input[name="phone"]');
-        const emailEl = $('formModalBody').querySelector('input[name="email"]');
-        const courseEl = $('formModalBody').querySelector('input[name="course"]');
         if (phoneEl && !phoneEl.value && match.phone) phoneEl.value = match.phone;
-        if (emailEl && !emailEl.value && match.email) emailEl.value = match.email;
-        if (courseEl && !courseEl.value && match.course) courseEl.value = match.course;
       });
     }
 
@@ -3391,7 +3572,7 @@ button, input, select, textarea {
     }
 
     const list = state[entity];
-    const labelMap = { leads: 'Lead', followups: 'Follow-up', students: 'Student' };
+    const labelMap = { leads: 'Lead', followups: 'Follow-up' };
 
     if (id !== null) {
       const idx = list.findIndex((x) => x.id === id);
@@ -3406,9 +3587,6 @@ button, input, select, textarea {
         newRecord.feePaid = 'Not Paid';
         newRecord.commissionPct = null;
         newRecord.commissionAmt = null;
-      } else if (entity === 'students') {
-        const num = String(state.students.length + 1).padStart(2, '0');
-        newRecord.studentCode = `FS-2026-${num}`;
       }
       list.unshift(newRecord);
       toast(`${labelMap[entity]} added`);
