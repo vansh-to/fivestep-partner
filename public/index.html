@@ -962,6 +962,41 @@ button, input, select, textarea {
   font-weight: 700;
 }
 
+.data-table.leads-table thead th,
+.data-table.leads-table tbody td {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.data-table.leads-table thead th:first-child,
+.data-table.leads-table tbody td:first-child {
+  padding-left: 14px;
+}
+
+.data-table.leads-table thead th:last-child,
+.data-table.leads-table tbody td:last-child {
+  padding-right: 14px;
+}
+
+.data-table.leads-table .badge {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  gap: 5px;
+}
+
+.data-table.leads-table .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.data-table.leads-table .cell-sub {
+  font-size: 11.5px;
+}
+
+.data-table.leads-table .cat-tag {
+  font-size: 12px;
+}
+
 .nowrap {
   white-space: nowrap;
 }
@@ -2037,6 +2072,14 @@ button, input, select, textarea {
     return `<span class="cell-main">${escapeHtml(m[1].trim())}</span><span class="cell-sub">${escapeHtml(m[2].trim())}</span>`;
   }
 
+  function formatCompactCounselling(val) {
+    if (!val) return '—';
+    return String(val)
+      .replace(/:00/g, '')
+      .replace(/\s*–\s*/, '–')
+      .replace(/\s*\(/, ' · ').replace(/\)$/, '');
+  }
+
   function iconLock(size = 12) {
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
   }
@@ -2372,9 +2415,9 @@ button, input, select, textarea {
             </td>
             <td class="nowrap">
               ${categoryTag(l.category)}
-              <span class="cell-sub">${escapeHtml(l.counsellingTime ? l.counsellingTime.replace(/\s*\(/, ' · ').replace(/\)$/, '') : '—')}</span>
+              <span class="cell-sub">${escapeHtml(formatCompactCounselling(l.counsellingTime))}</span>
             </td>
-            <td><span class="cell-note" style="max-width:120px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
+            <td><span class="cell-note" style="max-width:96px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
             <td class="td-synced nowrap">${badge(l.joined || 'Not Joined')}</td>
             <td class="td-synced nowrap">${badge(l.feePaid || 'Not Paid')}</td>
             <td class="td-synced td-synced-last nowrap">${renderCommissionCell(l)}</td>
@@ -2435,7 +2478,7 @@ button, input, select, textarea {
         </div>
 
         <div class="table-scroll">
-          <table class="data-table">
+          <table class="data-table leads-table">
             <thead>
               <tr>
                 <th rowspan="2">Lead</th>
