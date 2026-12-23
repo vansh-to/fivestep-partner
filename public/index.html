@@ -879,6 +879,89 @@ button, input, select, textarea {
   padding-right: 18px;
 }
 
+.data-table thead th.th-synced-group {
+  text-align: center;
+  padding: 7px 10px;
+  background: #F0F2FA;
+  color: var(--brand);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table thead th.th-synced-single {
+  text-align: center;
+  background: #F0F2FA;
+  color: var(--brand);
+  border-left: 1px solid var(--border);
+}
+
+.data-table thead th.th-sub {
+  text-align: center;
+  padding: 7px 10px;
+  font-size: 10.5px;
+  background: #F6F7FC;
+  color: var(--text-secondary);
+  border-left: 1px solid var(--border);
+}
+
+.data-table thead th.th-sub.th-sub-last {
+  border-right: 1px solid var(--border);
+}
+
+.data-table tbody td.td-synced {
+  text-align: center;
+  background: #FBFCFE;
+  border-left: 1px solid #ECEEF5;
+}
+
+.data-table tbody td.td-synced-last {
+  border-right: 1px solid #ECEEF5;
+}
+
+.th-lock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.comm-pct {
+  display: block;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--brand);
+  line-height: 1.25;
+}
+
+.comm-amt {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ok);
+  margin-top: 2px;
+}
+
+.readonly-banner {
+  padding: 9px 20px;
+  background: #F4F5FB;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.readonly-banner svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.readonly-banner strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .nowrap {
   white-space: nowrap;
 }
@@ -1682,7 +1765,12 @@ button, input, select, textarea {
       parentPhone: '+91 98250 99110',
       category: 'Spoken English',
       counsellingTime: 'Morning (9:00 AM – 12:00 PM)',
-      notes: 'Wants to improve daily speaking confidence and pronunciation.'
+      notes: 'Wants to improve daily speaking confidence and pronunciation.',
+      // Synced read-only from institute portal
+      joined: 'Joined',
+      feePaid: 'Paid',
+      commissionPct: 10,
+      commissionAmt: 850
     },
     {
       id: 102,
@@ -1692,7 +1780,11 @@ button, input, select, textarea {
       parentPhone: '+91 98981 77220',
       category: 'Computer Courses',
       counsellingTime: 'Evening (4:00 PM – 8:00 PM)',
-      notes: 'College student interested in HTML, CSS, JavaScript, and backend projects.'
+      notes: 'College student interested in HTML, CSS, JavaScript, and backend projects.',
+      joined: 'Joined',
+      feePaid: 'Paid',
+      commissionPct: 10,
+      commissionAmt: 1800
     },
     {
       id: 103,
@@ -1702,7 +1794,11 @@ button, input, select, textarea {
       parentPhone: '+91 97123 33400',
       category: 'Online Programmes',
       counsellingTime: 'Afternoon (12:00 PM – 4:00 PM)',
-      notes: 'Prefers live online evening classes for office communication.'
+      notes: 'Prefers live online evening classes for office communication.',
+      joined: 'Not Joined',
+      feePaid: 'Not Paid',
+      commissionPct: null,
+      commissionAmt: null
     },
     {
       id: 104,
@@ -1712,7 +1808,11 @@ button, input, select, textarea {
       parentPhone: '+91 99090 88511',
       category: 'Computer Courses',
       counsellingTime: 'Morning (9:00 AM – 12:00 PM)',
-      notes: 'Interested in Tally Prime, GST accounting & Excel formulas.'
+      notes: 'Interested in Tally Prime, GST accounting & Excel formulas.',
+      joined: 'Joined',
+      feePaid: 'Not Paid',
+      commissionPct: null,
+      commissionAmt: null
     },
     {
       id: 105,
@@ -1722,7 +1822,11 @@ button, input, select, textarea {
       parentPhone: '+91 98240 12990',
       category: 'Spoken English',
       counsellingTime: 'Evening (4:00 PM – 8:00 PM)',
-      notes: 'Interested in public speaking and grammar batch.'
+      notes: 'Interested in public speaking and grammar batch.',
+      joined: 'Joined',
+      feePaid: 'Paid',
+      commissionPct: 12,
+      commissionAmt: 1020
     }
   ];
 
@@ -1890,7 +1994,11 @@ button, input, select, textarea {
     'On Hold': 'b-amber',
     // Fee status
     'Paid': 'b-green',
-    'Partial': 'b-amber'
+    'Partial': 'b-amber',
+    'Not Paid': 'b-red',
+    // Portal-synced joining status
+    'Joined': 'b-green',
+    'Not Joined': 'b-gray'
   };
 
   // ---------------- Helpers ----------------
@@ -1927,6 +2035,19 @@ button, input, select, textarea {
     const m = String(val).match(/^([^(]+?)\s*\(([^)]+)\)$/);
     if (!m) return `<span class="cell-main">${escapeHtml(val)}</span>`;
     return `<span class="cell-main">${escapeHtml(m[1].trim())}</span><span class="cell-sub">${escapeHtml(m[2].trim())}</span>`;
+  }
+
+  function iconLock(size = 12) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+  }
+
+  function renderCommissionCell(lead) {
+    if (lead.feePaid !== 'Paid' || (!lead.commissionPct && !lead.commissionAmt)) {
+      return `<span class="cell-sub" style="margin:0">—</span>`;
+    }
+    const pct = lead.commissionPct ? `<span class="comm-pct">${escapeHtml(lead.commissionPct)}%</span>` : '';
+    const amt = lead.commissionAmt ? `<span class="comm-amt">${formatINR(lead.commissionAmt)}</span>` : '';
+    return `${pct}${amt}`;
   }
 
   function formatDate(d) {
@@ -2245,11 +2366,18 @@ button, input, select, textarea {
               <span class="cell-main">${escapeHtml(l.name)}</span>
               <span class="cell-sub">${escapeHtml(l.email)}</span>
             </td>
-            <td class="nowrap">${escapeHtml(l.phone)}</td>
-            <td class="nowrap">${escapeHtml(l.parentPhone || '—')}</td>
-            <td>${categoryTag(l.category)}</td>
-            <td class="nowrap">${formatCounsellingTime(l.counsellingTime)}</td>
-            <td><span class="cell-note" style="max-width:140px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
+            <td class="nowrap">
+              <span class="cell-main">${escapeHtml(l.phone)}</span>
+              <span class="cell-sub">${l.parentPhone ? 'P: ' + escapeHtml(l.parentPhone) : '—'}</span>
+            </td>
+            <td class="nowrap">
+              ${categoryTag(l.category)}
+              <span class="cell-sub">${escapeHtml(l.counsellingTime ? l.counsellingTime.replace(/\s*\(/, ' · ').replace(/\)$/, '') : '—')}</span>
+            </td>
+            <td><span class="cell-note" style="max-width:120px" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
+            <td class="td-synced nowrap">${badge(l.joined || 'Not Joined')}</td>
+            <td class="td-synced nowrap">${badge(l.feePaid || 'Not Paid')}</td>
+            <td class="td-synced td-synced-last nowrap">${renderCommissionCell(l)}</td>
             <td class="nowrap">
               <div class="actions-cell">
                 <button class="icon-btn" title="Edit lead" data-action="edit" data-entity="leads" data-id="${l.id}">${iconEdit()}</button>
@@ -2257,7 +2385,7 @@ button, input, select, textarea {
               </div>
             </td>
           </tr>`).join('')
-      : `<tr><td colspan="7">
+      : `<tr><td colspan="8">
           <div class="empty-state">
             <div class="empty-icon">${iconEmpty()}</div>
             <h3>No leads found</h3>
@@ -2301,17 +2429,30 @@ button, input, select, textarea {
           <button class="btn btn-primary" data-action="add" data-entity="leads">${iconPlus()} Add New Lead</button>
         </div>
 
+        <div class="readonly-banner">
+          ${iconLock(13)}
+          <span><strong>Joined</strong>, <strong>Fees</strong> &amp; <strong>Commission</strong> are synced from the institute portal (read-only — cannot be added, edited, or deleted here).</span>
+        </div>
+
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Lead</th>
-                <th>Phone</th>
-                <th>Parent's Phone</th>
-                <th>Course Category</th>
-                <th>Counselling Time</th>
-                <th>Notes</th>
-                <th>Actions</th>
+                <th rowspan="2">Lead</th>
+                <th rowspan="2">Contact</th>
+                <th rowspan="2">Category / Counselling</th>
+                <th rowspan="2">Notes</th>
+                <th rowspan="2" class="th-synced-single" title="Synced from institute portal — read-only">
+                  <span class="th-lock-label">${iconLock(11)}Joined</span>
+                </th>
+                <th colspan="2" class="th-synced-group" title="Synced from institute portal — read-only">
+                  <span class="th-lock-label">${iconLock(11)}Fees &amp; Commission</span>
+                </th>
+                <th rowspan="2">Actions</th>
+              </tr>
+              <tr>
+                <th class="th-sub">Fees</th>
+                <th class="th-sub th-sub-last">Commission</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -2827,7 +2968,12 @@ button, input, select, textarea {
       }
     } else {
       const newRecord = { id: ++state.nextId, ...data };
-      if (entity === 'students') {
+      if (entity === 'leads') {
+        newRecord.joined = 'Not Joined';
+        newRecord.feePaid = 'Not Paid';
+        newRecord.commissionPct = null;
+        newRecord.commissionAmt = null;
+      } else if (entity === 'students') {
         const num = String(state.students.length + 1).padStart(2, '0');
         newRecord.studentCode = `FS-2026-${num}`;
       }
