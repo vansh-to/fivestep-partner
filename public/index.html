@@ -1381,6 +1381,7 @@ button, input, select, textarea {
 
 .cat-dot.english { background: var(--accent); }
 .cat-dot.computer { background: var(--brand); }
+.cat-dot.online { background: var(--ok); }
 
   </style>
 </head>
@@ -1435,7 +1436,7 @@ button, input, select, textarea {
         </form>
       </div>
 
-      <div class="login-footer">© 2026 FiveStep® · Spoken English &amp; Computer Courses</div>
+      <div class="login-footer">© 2026 FiveStep® · Spoken English, Computer Courses &amp; Online Programmes</div>
     </div>
 
     <aside class="login-right" aria-hidden="true">
@@ -1445,7 +1446,7 @@ button, input, select, textarea {
 
       <div class="showcase-body">
         <h2>From first enquiry to confirmed admission.</h2>
-        <p>Manage incoming enquiries, stay on top of scheduled follow-ups, and track enrolled students across Spoken English and Computer Courses in one streamlined interface.</p>
+        <p>Manage incoming enquiries, stay on top of scheduled follow-ups, and track enrolled students across Spoken English, Computer Courses, and Online Programmes in one streamlined interface.</p>
       </div>
 
       <div class="showcase-steps">
@@ -1594,8 +1595,14 @@ button, input, select, textarea {
 (() => {
   'use strict';
 
-  // ---------------- Strict Two-Category Config ----------------
-  const CATEGORIES = ['Spoken English', 'Computer Courses'];
+  // ---------------- Course Category & Counselling Config ----------------
+  const CATEGORIES = ['Spoken English', 'Computer Courses', 'Online Programmes'];
+
+  const COUNSELLING_TIMES = [
+    'Morning (9:00 AM – 12:00 PM)',
+    'Afternoon (12:00 PM – 4:00 PM)',
+    'Evening (4:00 PM – 8:00 PM)'
+  ];
 
   const COURSE_SUGGESTIONS = {
     'Spoken English': [
@@ -1612,6 +1619,13 @@ button, input, select, textarea {
       'Python Programming',
       'Graphic Design (Photoshop & Illustrator)',
       'Digital Marketing Basics'
+    ],
+    'Online Programmes': [
+      'Online Spoken English Live',
+      'Online Business Communication',
+      'Online Web Development Bootcamp',
+      'Online Python & Data Analytics',
+      'Online Tally & Excel Mastery'
     ]
   };
 
@@ -1656,12 +1670,9 @@ button, input, select, textarea {
       name: 'Aarav Mehta',
       email: 'aarav.mehta@example.com',
       phone: '+91 98250 11223',
+      parentPhone: '+91 98250 99110',
       category: 'Spoken English',
-      course: 'Basic to Fluent English',
-      batch: 'Morning (9–11 AM)',
-      source: 'Walk-in',
-      status: 'New',
-      followUpDate: '2026-12-23',
+      counsellingTime: 'Morning (9:00 AM – 12:00 PM)',
       notes: 'Wants to improve daily speaking confidence and pronunciation.'
     },
     {
@@ -1669,12 +1680,9 @@ button, input, select, textarea {
       name: 'Diya Patel',
       email: 'diya.patel@example.com',
       phone: '+91 98981 44556',
+      parentPhone: '+91 98981 77220',
       category: 'Computer Courses',
-      course: 'Full Stack Web Development',
-      batch: 'Evening (5–7 PM)',
-      source: 'Referral',
-      status: 'Counselling Done',
-      followUpDate: '2026-12-22',
+      counsellingTime: 'Evening (4:00 PM – 8:00 PM)',
       notes: 'College student interested in HTML, CSS, JavaScript, and backend projects.'
     },
     {
@@ -1682,39 +1690,30 @@ button, input, select, textarea {
       name: 'Rohan Desai',
       email: 'rohan.desai@example.com',
       phone: '+91 97123 77889',
-      category: 'Spoken English',
-      course: 'Business Communication',
-      batch: 'Afternoon (2–4 PM)',
-      source: 'Social Media',
-      status: 'Contacted',
-      followUpDate: '2026-12-24',
-      notes: 'Looking for office email writing and client presentation fluency.'
+      parentPhone: '+91 97123 33400',
+      category: 'Online Programmes',
+      counsellingTime: 'Afternoon (12:00 PM – 4:00 PM)',
+      notes: 'Prefers live online evening classes for office communication.'
     },
     {
       id: 104,
       name: 'Kavya Nair',
       email: 'kavya.nair@example.com',
       phone: '+91 99090 33445',
+      parentPhone: '+91 99090 88511',
       category: 'Computer Courses',
-      course: 'Tally Prime & Advanced Excel',
-      batch: 'Late Morning (11 AM–1 PM)',
-      source: 'Website',
-      status: 'Trial Scheduled',
-      followUpDate: '2026-12-26',
-      notes: 'Scheduled trial lab class for GST accounting & Excel formulas.'
+      counsellingTime: 'Morning (9:00 AM – 12:00 PM)',
+      notes: 'Interested in Tally Prime, GST accounting & Excel formulas.'
     },
     {
       id: 105,
       name: 'Siddharth Joshi',
       email: 'siddharth.j@example.com',
       phone: '+91 98240 66778',
+      parentPhone: '+91 98240 12990',
       category: 'Spoken English',
-      course: 'Public Speaking & Grammar',
-      batch: 'Evening (6–8 PM)',
-      source: 'Phone Enquiry',
-      status: 'Enrolled',
-      followUpDate: '2026-12-28',
-      notes: 'Confirmed admission and joined the evening speaking batch.'
+      counsellingTime: 'Evening (4:00 PM – 8:00 PM)',
+      notes: 'Interested in public speaking and grammar batch.'
     }
   ];
 
@@ -1837,7 +1836,7 @@ button, input, select, textarea {
     followups: structuredClone(INITIAL_FOLLOWUPS),
     students: structuredClone(INITIAL_STUDENTS),
     filters: {
-      leads: { q: '', status: 'all', category: 'all' },
+      leads: { q: '', category: 'all', counsellingTime: 'all' },
       followups: { q: '', status: 'all', type: 'all' },
       students: { q: '', category: 'all', fee: 'all' }
     },
@@ -1849,7 +1848,7 @@ button, input, select, textarea {
   const TAB_META = {
     leads: {
       title: 'Leads',
-      subtitle: 'Manage student enquiries for Spoken English and Computer Courses.'
+      subtitle: 'Manage enquiries across Spoken English, Computer Courses, and Online Programmes.'
     },
     followups: {
       title: 'Follow-ups',
@@ -1908,7 +1907,9 @@ button, input, select, textarea {
   }
 
   function categoryTag(cat) {
-    const dotCls = cat === 'Spoken English' ? 'english' : 'computer';
+    const dotCls =
+      cat === 'Spoken English' ? 'english' :
+      cat === 'Online Programmes' ? 'online' : 'computer';
     return `<span class="cat-tag"><span class="cat-dot ${dotCls}"></span>${escapeHtml(cat)}</span>`;
   }
 
@@ -2202,16 +2203,16 @@ button, input, select, textarea {
   function renderLeads() {
     const f = state.filters.leads;
     const total = state.leads.length;
-    const newCount = state.leads.filter((l) => l.status === 'New').length;
     const engCount = state.leads.filter((l) => l.category === 'Spoken English').length;
     const compCount = state.leads.filter((l) => l.category === 'Computer Courses').length;
+    const onlineCount = state.leads.filter((l) => l.category === 'Online Programmes').length;
 
     const q = f.q.toLowerCase();
     const filtered = state.leads.filter((l) => {
-      if (f.status !== 'all' && l.status !== f.status) return false;
       if (f.category !== 'all' && l.category !== f.category) return false;
+      if (f.counsellingTime !== 'all' && l.counsellingTime !== f.counsellingTime) return false;
       if (q) {
-        const hay = `${l.name} ${l.email} ${l.phone} ${l.category} ${l.course} ${l.batch} ${l.source}`.toLowerCase();
+        const hay = `${l.name} ${l.email} ${l.phone} ${l.parentPhone || ''} ${l.category} ${l.counsellingTime || ''} ${l.notes || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2225,16 +2226,10 @@ button, input, select, textarea {
               <span class="cell-sub">${escapeHtml(l.email)}</span>
             </td>
             <td class="nowrap">${escapeHtml(l.phone)}</td>
-            <td>
-              ${categoryTag(l.category)}
-              <span class="cell-sub">${escapeHtml(l.course)}</span>
-            </td>
-            <td>
-              <span class="cell-main">${escapeHtml(l.batch || 'Flexible')}</span>
-              <span class="cell-sub">${escapeHtml(l.source)}</span>
-            </td>
-            <td>${badge(l.status)}</td>
-            <td class="nowrap">${formatDate(l.followUpDate)}</td>
+            <td class="nowrap">${escapeHtml(l.parentPhone || '—')}</td>
+            <td>${categoryTag(l.category)}</td>
+            <td class="nowrap">${escapeHtml(l.counsellingTime || '—')}</td>
+            <td><span class="cell-note" title="${escapeHtml(l.notes)}">${escapeHtml(l.notes || '—')}</span></td>
             <td class="nowrap">
               <div class="actions-cell">
                 <button class="icon-btn" title="Edit lead" data-action="edit" data-entity="leads" data-id="${l.id}">${iconEdit()}</button>
@@ -2254,9 +2249,9 @@ button, input, select, textarea {
     $('contentArea').innerHTML = `
       <div class="stats-grid">
         ${statCard('Total Leads', total, 'indigo', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>')}
-        ${statCard('New Enquiries', newCount, 'blue', '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>')}
         ${statCard('Spoken English', engCount, 'red', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}
-        ${statCard('Computer Courses', compCount, 'green', '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>')}
+        ${statCard('Computer Courses', compCount, 'blue', '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>')}
+        ${statCard('Online Programmes', onlineCount, 'green', '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>')}
       </div>
 
       <section class="panel">
@@ -2264,23 +2259,23 @@ button, input, select, textarea {
           <div class="toolbar-filters">
             <div class="search-box">
               ${iconSearch()}
-              <input id="searchInput" type="search" placeholder="Search leads by name, phone, course..." value="${escapeHtml(f.q)}">
+              <input id="searchInput" type="search" placeholder="Search leads by name, phone, email..." value="${escapeHtml(f.q)}">
             </div>
             ${renderCustomSelect({
               id: 'filterStatus',
-              name: 'status',
-              value: f.status,
-              variant: 'filter',
-              ariaLabel: 'Filter by status',
-              options: [{ value: 'all', label: 'All Statuses' }, ...LEAD_STATUSES]
-            })}
-            ${renderCustomSelect({
-              id: 'filterExtra',
               name: 'category',
               value: f.category,
               variant: 'filter',
               ariaLabel: 'Filter by category',
               options: [{ value: 'all', label: 'All Categories' }, ...CATEGORIES]
+            })}
+            ${renderCustomSelect({
+              id: 'filterExtra',
+              name: 'counsellingTime',
+              value: f.counsellingTime,
+              variant: 'filter',
+              ariaLabel: 'Filter by counselling time',
+              options: [{ value: 'all', label: 'All Counselling Times' }, ...COUNSELLING_TIMES]
             })}
           </div>
           <button class="btn btn-primary" data-action="add" data-entity="leads">${iconPlus()} Add New Lead</button>
@@ -2292,10 +2287,10 @@ button, input, select, textarea {
               <tr>
                 <th>Lead</th>
                 <th>Phone</th>
-                <th>Category / Course</th>
-                <th>Batch / Source</th>
-                <th>Status</th>
-                <th>Follow-up</th>
+                <th>Parent's Phone</th>
+                <th>Course Category</th>
+                <th>Counselling Time</th>
+                <th>Notes</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -2304,7 +2299,7 @@ button, input, select, textarea {
         </div>
       </section>`;
 
-    bindToolbar('leads', 'status', 'category');
+    bindToolbar('leads', 'category', 'counsellingTime');
   }
 
   // ---------------- Tab 2: Follow-ups ----------------
@@ -2583,7 +2578,6 @@ button, input, select, textarea {
 
     if (entity === 'leads') {
       return `
-        ${courseDatalist(activeCat)}
         <div class="form-grid">
           <div class="field">
             <label>Full Name<span class="req">*</span></label>
@@ -2598,6 +2592,10 @@ button, input, select, textarea {
             <input name="phone" required placeholder="+91 98XXX XXXXX" value="${v('phone')}">
           </div>
           <div class="field">
+            <label>Parent's Phone Number</label>
+            <input name="parentPhone" placeholder="+91 98XXX XXXXX" value="${v('parentPhone')}">
+          </div>
+          <div class="field">
             <label>Course Category<span class="req">*</span></label>
             ${renderCustomSelect({
               name: 'category',
@@ -2607,43 +2605,17 @@ button, input, select, textarea {
             })}
           </div>
           <div class="field">
-            <label>Course Name<span class="req">*</span></label>
-            <input name="course" list="courseSuggestionsList" required placeholder="Select or type course" value="${v('course')}">
-          </div>
-          <div class="field">
-            <label>Preferred Batch</label>
+            <label>Counselling Time<span class="req">*</span></label>
             ${renderCustomSelect({
-              name: 'batch',
-              value: item?.batch || BATCHES[0],
-              options: BATCHES,
-              ariaLabel: 'Preferred Batch'
+              name: 'counsellingTime',
+              value: item?.counsellingTime || COUNSELLING_TIMES[0],
+              options: COUNSELLING_TIMES,
+              ariaLabel: 'Counselling Time'
             })}
-          </div>
-          <div class="field">
-            <label>Lead Source</label>
-            ${renderCustomSelect({
-              name: 'source',
-              value: item?.source || SOURCES[0],
-              options: SOURCES,
-              ariaLabel: 'Lead Source'
-            })}
-          </div>
-          <div class="field">
-            <label>Status</label>
-            ${renderCustomSelect({
-              name: 'status',
-              value: item?.status || LEAD_STATUSES[0],
-              options: LEAD_STATUSES,
-              ariaLabel: 'Status'
-            })}
-          </div>
-          <div class="field full">
-            <label>Next Follow-up Date</label>
-            <input name="followUpDate" type="date" value="${v('followUpDate')}">
           </div>
           <div class="field full">
             <label>Notes</label>
-            <textarea name="notes" placeholder="Current English level, computer experience, timing preferences...">${v('notes')}</textarea>
+            <textarea name="notes" placeholder="Current English level, computer experience, counselling preferences...">${v('notes')}</textarea>
           </div>
         </div>`;
     }
@@ -2799,9 +2771,9 @@ button, input, select, textarea {
         const phoneEl = $('formModalBody').querySelector('input[name="phone"]');
         const emailEl = $('formModalBody').querySelector('input[name="email"]');
         const courseEl = $('formModalBody').querySelector('input[name="course"]');
-        if (phoneEl && !phoneEl.value) phoneEl.value = match.phone;
-        if (emailEl && !emailEl.value) emailEl.value = match.email;
-        if (courseEl && !courseEl.value) courseEl.value = match.course;
+        if (phoneEl && !phoneEl.value && match.phone) phoneEl.value = match.phone;
+        if (emailEl && !emailEl.value && match.email) emailEl.value = match.email;
+        if (courseEl && !courseEl.value && match.course) courseEl.value = match.course;
       });
     }
 
